@@ -22,6 +22,10 @@ const ContactSection = () => {
     const { toast } = useToast();
     const [isPending, startTransition] = useTransition();
 
+    const cvFile = contact.cvButton.includes("Descargar")
+    ? "/cv/CV-Español.pdf"
+    : "/cv/CV-English.pdf";
+
     const formSchema = z.object({
         name: z.string().min(2, { message: "Name must be at least 2 characters." }),
         email: z.string().email({ message: "Please enter a valid email." }),
@@ -141,7 +145,7 @@ const ContactSection = () => {
                     </div>
                     <div className="w-full">
                         <Button size="lg" asChild className="w-full max-w-xs mx-auto text-base">
-                            <a href="/david-cerdeiro-cv.pdf" download>
+                            <a href={cvFile} download>
                                 <Download className="mr-2 h-5 w-5" />
                                 {contact.cvButton}
                             </a>

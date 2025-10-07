@@ -3,7 +3,7 @@
     {
       "id": "profile-picture",
       "description": "A professional headshot of David Cerdeiro.",
-      "imageUrl": "https://picsum.photos/seed/david/400/400",
+      "imageUrl": "/img/GraduacionConGorro.jpg",
       "imageHint": "professional headshot"
     }
   ]
