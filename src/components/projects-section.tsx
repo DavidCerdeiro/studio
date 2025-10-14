@@ -6,15 +6,36 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { Github } from "lucide-react";
+// Importa el nuevo icono para el enlace de la demo
+import { Github, ExternalLink } from "lucide-react";
 
 const ProjectsSection = () => {
     const { projects } = useTranslation();
 
+    // Reestructuramos los datos para que sean más fáciles de mapear.
+    // Cada objeto ahora tiene sus propios enlaces de código y demo.
     const projectData = [
-        { name: projects.p1_name, desc: projects.p1_desc, tech: projects.p1_tech, link: projects.p1_link },
-        { name: projects.p2_name, desc: projects.p2_desc, tech: projects.p2_tech, link: projects.p2_link },
-        { name: projects.p3_name, desc: projects.p3_desc, tech: projects.p3_tech, link: projects.p3_link },
+        { 
+            name: projects.p1_name, 
+            desc: projects.p1_desc, 
+            tech: projects.p1_tech, 
+            codeLink: projects.c1_link, 
+            demoLink: projects.demo1_link 
+        },
+        { 
+            name: projects.p2_name, 
+            desc: projects.p2_desc, 
+            tech: projects.p2_tech, 
+            codeLink: projects.c2_link, 
+            demoLink: projects.demo2_link 
+        },
+        { 
+            name: projects.p3_name, 
+            desc: projects.p3_desc, 
+            tech: projects.p3_tech, 
+            codeLink: projects.c3_link, 
+            demoLink: projects.demo3_link 
+        },
     ];
 
     return (
@@ -38,12 +59,26 @@ const ProjectsSection = () => {
                             </div>
                         </CardContent>
                         <CardFooter>
-                            <Button asChild variant="secondary" className="w-full">
-                                <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                                    <Github className="mr-2 h-4 w-4" />
-                                    {projects.githubLink}
-                                </Link>
-                            </Button>
+                            {/* Usamos un div con flex para alinear los botones */}
+                            <div className="flex w-full gap-4">
+                                {/* Botón para el código (siempre visible) */}
+                                <Button asChild variant="secondary" className="w-full">
+                                    <Link href={project.codeLink} target="_blank" rel="noopener noreferrer">
+                                        <Github className="mr-2 h-4 w-4" />
+                                        {projects.githubLink}
+                                    </Link>
+                                </Button>
+
+                                {/* Botón para la demo (solo si demoLink existe) */}
+                                {project.demoLink && (
+                                    <Button asChild className="w-full">
+                                        <Link href={project.demoLink} target="_blank" rel="noopener noreferrer">
+                                            <ExternalLink className="mr-2 h-4 w-4" />
+                                            {projects.demoLink}
+                                        </Link>
+                                    </Button>
+                                )}
+                            </div>
                         </CardFooter>
                     </Card>
                 ))}
